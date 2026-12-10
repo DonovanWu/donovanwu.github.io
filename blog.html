@@ -84,6 +84,16 @@
                 url: `/content/${post}.md`,
                 commentElem: $('#comment')[0],
                 onload: () => {
+                    // update meta tag
+                    const ogTitle = $('meta[property="og:title"]')[0];
+                    if (ogTitle) {
+                        ogTitle.content = $('h1')[0]?.innerText || ogTitle.content;
+                        const ogDescription = $('meta[property="og:description"]')[0];
+                        if (ogDescription) {
+                            ogDescription.content = "Donovan's Yapping Corner: Feeling cute might cringe later. XD";
+                        }
+                    }
+
                     if (!detectMobile()) {
                         $('#scrollspy').AutoScrollSpy({
                             target: $('article')
